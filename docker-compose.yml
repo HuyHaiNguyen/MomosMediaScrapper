@@ -24,6 +24,11 @@ services:
       - db
     volumes:
       - ./backend/src:/usr/src/app/src
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
 
   frontend:
     build:

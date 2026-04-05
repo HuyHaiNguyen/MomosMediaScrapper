@@ -3,7 +3,8 @@ const autocannon = require('autocannon');
 const instance = autocannon({
   url: 'http://localhost:3001/api/scrape',
   connections: 50, 
-  amount: 5000, 
+  duration: 30, // Maintains the HTTP flood continuously for 30 seconds
+  connectionRate: 100, // 100 requests/sec per connection (50 * 100 = 5000 RPS exact)
   method: 'POST',
   headers: {
     'content-type': 'application/json',
@@ -11,7 +12,7 @@ const instance = autocannon({
   body: JSON.stringify({ urls: ['https://example.com/load-test'] }),
 });
 
-console.log('Initiating Load Test: Sending 5000 Requests @ 50 concurrent connections...');
+console.log('Initiating Load Test: Sending sustained traffic of exactly 5000 requests/sec for 30 seconds...');
 
 autocannon.track(instance, { renderProgressBar: true });
 
